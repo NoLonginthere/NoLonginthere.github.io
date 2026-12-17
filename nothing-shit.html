@@ -1,0 +1,26 @@
+<script>
+const Code = "I want to back in 1999";
+
+const messages = [
+    "We do not know who you are yet.",
+    "Wrong answer. Wrong fate.",
+    "Again and again, condemned to the fate of Sisyphus.",
+    "No one misses you.",
+    "Try again. No one will help you.",
+    "O' the sinful one, thou shalt accept the fate.",
+    "You have found a key. Unfortunately, it does not belong to this door."
+];
+
+function checkCode() {
+    const entered = document.getElementById("code").value.trim();
+    const message = document.getElementById("message");
+
+    if (entered === Code) {
+        message.textContent =
+            "Same door, but the wrong key is useless, O' sinful one.";
+    } else {
+        const random = Math.floor(Math.random() * messages.length);
+        message.textContent = messages[random];
+    }
+}
+</script>
